@@ -14,10 +14,27 @@ const APP_DESC =
   "Aprenda a identificar phishing, golpes por SMS, e-mail, PIX, QR Code e voz em um treinamento interativo de conscientização em cibersegurança.";
 const SITE = "https://matheusmathias365.github.io/gold-garden-turbo-light";
 
+const PAGES_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob:",
+  "media-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      // O GitHub Pages não envia cabeçalhos HTTP próprios (server/middleware só vale
+      // no servidor Nitro). Esta meta aplica a mesma CSP no site estático.
+      // `frame-ancestors` não funciona via <meta>; fica só no cabeçalho do servidor.
+      ...(import.meta.env.PROD ? [{ httpEquiv: "Content-Security-Policy", content: PAGES_CSP }] : []),
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
       { name: "theme-color", content: "#070b09" },
