@@ -11,8 +11,10 @@ export function RedGlyphTrail({ enabled }: { enabled: boolean }) {
   useEffect(() => {
     if (!enabled) return;
     if (window.matchMedia("(pointer: coarse)").matches) return;
-    const root = layer.current;
-    if (!root) return;
+    const current = layer.current;
+    if (!current) return;
+    // Constante não-nula: o TypeScript não estreita `ref.current` dentro das funções internas.
+    const root: HTMLDivElement = current;
 
     let last = 0;
     let scrolling = false;

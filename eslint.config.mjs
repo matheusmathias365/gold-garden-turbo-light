@@ -12,6 +12,10 @@ export default tseslint.config(
       "dist/**",
       ".output/**",
       ".vercel/**",
+      // Build publicado salvo na raiz e ferramentas do gerador — não é código-fonte.
+      "g/**",
+      "assets/**",
+      ".grok/**",
       ".nitro/**",
       "node_modules/**",
       "src/routeTree.gen.ts",

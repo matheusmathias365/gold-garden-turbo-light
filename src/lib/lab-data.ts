@@ -177,7 +177,7 @@ export const LABS: LabCase[] = [
       "Duas telas de login. Uma é o serviço. A outra é a armadilha. Compare URL, cadeado, campos e pressão.",
     objective: "Marque as 5 diferenças na página da direita.",
     debrief:
-      "Clonar visual é barato. O que não clona bem: o domínio, o cadeado verdadeiro, a ausência de relógio e a quantidade de campos. Se a página pede mais do que o app pede, saia.",
+      "Clonar visual é barato — e o cadeado também: golpista tira certificado HTTPS de graça. O cadeado só diz que a conexão é criptografada, não que o site é do banco. O que não clona bem: o domínio exato, a ausência de relógio e a quantidade de campos. Se a página pede mais do que o app pede, saia.",
     safeAction:
       "Fechar a aba, abrir o navegador, digitar o endereço oficial ou usar o aplicativo. Nunca colar senha na página da mensagem.",
     clues: [
@@ -193,7 +193,7 @@ export const LABS: LabCase[] = [
         kind: "inconsistencia",
         label: "Conexão não confiável",
         explanation:
-          "Aviso de conexão insegura ou cadeado ausente já basta para não inserir senha.",
+          "Aviso de conexão insegura ou cadeado ausente já basta para não inserir senha. Mas o contrário não vale: cadeado presente não prova que o site é legítimo.",
       },
       {
         id: "timer",

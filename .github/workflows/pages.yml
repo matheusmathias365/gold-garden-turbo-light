@@ -32,6 +32,11 @@ jobs:
           if [ -d assets ]; then mv assets /tmp/pages-pub/assets; fi
           if [ -d g ]; then mv g /tmp/pages-pub/g; fi
       - run: npm ci
+      - name: Checks (tipos, lint, testes do jogo)
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run test:app
       - run: npm run build:pages
         env:
           GITHUB_PAGES: "true"

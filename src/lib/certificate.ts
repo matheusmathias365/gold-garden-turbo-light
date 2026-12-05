@@ -205,7 +205,7 @@ export async function renderCertificatePng(data: CertDraw): Promise<Blob> {
 
   ctx.fillStyle = "#4d6658";
   ctx.font = "500 14px 'IBM Plex Mono', monospace";
-  ctx.fillText("SÉRIE / VALIDAÇÃO", 560, 1540);
+  ctx.fillText("SÉRIE · SIMULAÇÃO", 560, 1540);
   ctx.fillStyle = "#3dcf7a";
   ctx.font = "700 26px 'IBM Plex Mono', monospace";
   ctx.fillText(data.serial, 560, 1578);
